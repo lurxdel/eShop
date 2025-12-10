@@ -10,8 +10,8 @@ const productSchema = new mongoose.Schema({
         default: ""
     },
     details: {
-        type: String,
-        default: ""
+        type: [String],   
+        default: []
     },
     price: {
         type: Number,
@@ -21,15 +21,18 @@ const productSchema = new mongoose.Schema({
         type: Number,
         default: 0
     },
-    color: {
-        type: String,
-        default: ""
+    colors: {
+        type: [String],  
+        default: []
+    },
+    sizes: {
+        type: [String],  
+        default: []
     },
     image: {
         type: String,
         required: true,
-    },
-    
+    }
 });
 
 export default mongoose.model("Product", productSchema);
